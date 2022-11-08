@@ -11,7 +11,9 @@ import java.util.Scanner;
  * with respect to its menu.
  */
 public class Menu {
-    private String[] menuOptions = {};
+    
+    private String[] menuOptions = {"Exit", "List Products", "Buy Product", "Find Product", "Show Cart", "Checkout"};
+    
     private Scanner scanner;
 
     /**
@@ -41,9 +43,11 @@ public class Menu {
      * After the user provides their name, it outputs a greeting to the user to standard out.
      */
     public void greet() {
+        System.out.println("Hello. Please enter your name:");
+                           
         String name = scanner.nextLine();
 
-        System.out.println("Welcome " + name + " to " + "DEFAULT SHOP NAME");
+        System.out.println("Welcome " + name + " to " + "T-Shirt Mart");
     }
 
     /**
@@ -65,6 +69,9 @@ public class Menu {
      * Prints an exit statement and closes the scanner object.
      */
     private void exit() {
+        
+        System.out.println("Exiting now. Goodbye.");
+        
         scanner.close();
     }
 
