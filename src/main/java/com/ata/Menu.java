@@ -14,6 +14,8 @@ public class Menu {
     
     private String[] menuOptions = {"Exit", "List Products", "Buy Product", "Find Product", "Show Cart", "Checkout"};
     
+    private String[] products = {"Crew Neck", "V-Neck", "Polo", "Boat Neck", "Tank Top"};
+    
     private Scanner scanner;
 
     /**
@@ -27,15 +29,44 @@ public class Menu {
     }
 
 
+    private void printProducts() {
+   
+        System.out.println("--Products--");
+            
+        for (int i = 0; i < products.length; i++) {
+        
+            System.out.println("ID " + i + ": " + products[i]);
+            
+        }   
+                 
+    }
+    
     /**
      * Prints the menu to standard output, using the class's menuOptions array.
      * It accepts user input using the encapsulated Scanner instance.
      * All output is printed to standard out.
      * All input is collected from standard in.
      */
+    
+    
     public void executeMenu() {
+        
         printMenu();
-        exit();
+        
+        int menuOption = scanner.nextInt();
+        
+        if (menuOption == 1) {
+            printProducts();
+            
+        } else if (menuOption == 3) {
+            System.out.println("Enter the item to search for:");
+            String itemToFind = getNextStringLineFromUser();
+            findProduct(itemToFind);
+            
+        } else if (menuOption == 0) {
+            exit();
+        }
+        
     }
 
     /**
@@ -43,12 +74,15 @@ public class Menu {
      * After the user provides their name, it outputs a greeting to the user to standard out.
      */
     public void greet() {
+    
         System.out.println("Hello. Please enter your name:");
                            
         String name = scanner.nextLine();
 
         System.out.println("Welcome " + name + " to " + "T-Shirt Mart");
+        
     }
+    
 
     /**
      * Prints the menu header and menu options.
@@ -65,6 +99,35 @@ public class Menu {
         }
     }
 
+    
+    
+    
+    public int findProduct(String searchText) {
+    
+   
+        for (int i = 0; i < products.length; i++) {
+            
+            if (searchText.equals(products[i])) {
+                 
+                System.out.println(products[i] + " was found and its product id is " + i);
+                
+                return i;
+                
+            }
+        }
+        
+        System.out.println("That product was not found.");  
+        
+        return -1;
+        
+    }
+    
+       
+ 
+        
+     
+                               
+                               
     /**
      * Prints an exit statement and closes the scanner object.
      */
