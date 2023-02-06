@@ -11,10 +11,12 @@ import java.util.Scanner;
  * with respect to its menu.
  */
 public class Menu {
+   
+    private Shop shop;
     
     private String[] menuOptions = {"Exit", "List Products", "Buy Product", "Find Product", "Show Cart", "Checkout"};
     
-    private String[] products = {"Crew Neck", "V-Neck", "Polo", "Boat Neck", "Tank Top"};
+
     
     private Scanner scanner;
 
@@ -23,23 +25,15 @@ public class Menu {
      * It allows for the user to specify how a Scanner is to
      * be configured outside this class and for basic inversion of control.
      * @param scanner takes in a Scanner object to initialize
+     * @param shop takes in a shop object to initialize
      */
-    public Menu(Scanner scanner) {
+    public Menu(Scanner scanner, Shop shop) {
         this.scanner = scanner;
-    }
-
-
-    private void printProducts() {
-   
-        System.out.println("--Products--");
-            
-        for (int i = 0; i < products.length; i++) {
+        this.shop = shop;
         
-            System.out.println("ID " + i + ": " + products[i]);
-            
-        }   
-                 
     }
+
+              
     
     /**
      * Prints the menu to standard output, using the class's menuOptions array.
@@ -56,12 +50,12 @@ public class Menu {
         int menuOption = scanner.nextInt();
         
         if (menuOption == 1) {
-            printProducts();
+            shop.printProducts();
             
         } else if (menuOption == 3) {
             System.out.println("Enter the item to search for:");
             String itemToFind = getNextStringLineFromUser();
-            findProduct(itemToFind);
+            shop.findProduct(itemToFind);
             
         } else if (menuOption == 0) {
             exit();
@@ -99,34 +93,7 @@ public class Menu {
         }
     }
 
-    
-    
-    
-    public int findProduct(String searchText) {
-    
-   
-        for (int i = 0; i < products.length; i++) {
-            
-            if (searchText.equals(products[i])) {
-                 
-                System.out.println(products[i] + " was found and its product id is " + i);
-                
-                return i;
-                
-            }
-        }
-        
-        System.out.println("That product was not found.");  
-        
-        return -1;
-        
-    }
-    
-       
- 
-        
-     
-                               
+                                
                                
     /**
      * Prints an exit statement and closes the scanner object.

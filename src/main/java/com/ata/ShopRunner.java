@@ -19,7 +19,13 @@ public class ShopRunner {
      * @param args Command line arguments to the application
      */
     public static void main(@Nullable String[] args) {
-        Menu menu = new Menu(new Scanner(new InputStreamReader(System.in, Charset.forName("UTF-8"))));
+        String[] products = {"Crew Neck", "V-Neck", "Polo", "Boat Neck", "Tank Top"};
+        Shop shop = new Shop(products);
+        Menu menu = new Menu(new Scanner(new InputStreamReader(System.in, Charset.forName("UTF-8"))), shop);
+        
+                                          
+                                         
+        
 
         menu.greet();
         menu.executeMenu();
