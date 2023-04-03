@@ -19,9 +19,22 @@ public class ShopRunner {
      * @param args Command line arguments to the application
      */
     public static void main(@Nullable String[] args) {
-        String[] products = {"Crew Neck", "V-Neck", "Polo", "Boat Neck", "Tank Top"};
+       
+        Product[] products = {new Product("Crew Neck", 20.00), 
+                              new Product("V-Neck", 20.00), 
+                              new Product("Polo", 25.50), 
+                              new Product("Boat Neck", 30.25), 
+                              new Product("Tank Top", 15.75)};
+        
         Shop shop = new Shop(products);
+        
         Menu menu = new Menu(new Scanner(new InputStreamReader(System.in, Charset.forName("UTF-8"))), shop);
+        //* object instantiation
+        //* unsure of correct argument to pass through
+      
+        
+   
+
         
                                           
                                          

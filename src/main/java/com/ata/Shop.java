@@ -2,34 +2,43 @@ package com.ata;
 
 public class Shop {
     
-    private String[] products;
+  
+    // converted products string array to array of objects, products object is declared
+    // how to add parameter for OBJECT array?
+    private Product[] products;
    
-    public Shop(String[] products) {
+   
+    // default constructor
+    //public Shop() {}
+    
+    //parametized constructor
+    public Shop(Product[] products) {
 
+        //may not need cloning method now
         this.products = products.clone();
         
     }
          
     
     public void printProducts() {
-   
+       
         System.out.println("--Products--");
+       
             
         for (int i = 0; i < products.length; i++) {
-        
-            System.out.println("ID " + i + ": " + products[i]);
+            // NEED TO FIGURE OUT HOW TO PRINT WITH NEW GETTER METHODS!!!
+            System.out.println("ID " + i + ": " + products[i].getName() + " - $" + products[i].getPrice());
             
         }   
     }
     
     public int findProduct(String searchText) {
-    
    
         for (int i = 0; i < products.length; i++) {
             
-            if (searchText.equals(products[i])) {
+            if (searchText.equals(products[i].getName())) {
                  
-                System.out.println(products[i] + " was found and its product id is " + i);
+                System.out.println(products[i].getName() + " was found and its product id is " + i);
                 
                 return i;
                 
@@ -42,3 +51,4 @@ public class Shop {
     
     }
 }
+
