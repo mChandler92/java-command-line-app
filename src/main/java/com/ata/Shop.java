@@ -1,21 +1,23 @@
 package com.ata;
+import java.util.ArrayList;
 
 public class Shop {
     
-  
-    // converted products string array to array of objects, products object is declared
-    // how to add parameter for OBJECT array?
-    private Product[] products;
+    private String shopName;
+    
+    // Product string array --> array of Product objects --> arrayList
+    private ArrayList<Product> products;
    
    
-    // default constructor
-    //public Shop() {}
+    // default constructor removed
     
     //parametized constructor
-    public Shop(Product[] products) {
+    public Shop(String shopName, ArrayList<Product> products) {
 
         //may not need cloning method now
-        this.products = products.clone();
+        this.shopName = shopName;
+        
+        this.products = products;
         
     }
          
@@ -25,30 +27,52 @@ public class Shop {
         System.out.println("--Products--");
        
             
-        for (int i = 0; i < products.length; i++) {
+        /* for (int i = 0; i < products.length; i++) {
             // NEED TO FIGURE OUT HOW TO PRINT WITH NEW GETTER METHODS!!!
             System.out.println("ID " + i + ": " + products[i].getName() + " - $" + products[i].getPrice());
             
-        }   
+        }  */  
+        
+        for (Product p : products) {
+            
+            System.out.println("ID " + p.getID() + ": " + p.getName() + " - $" + p.getPrice());    
+            
+          
+        }
+        
+        
+        
+        
+        
     }
     
     public int findProduct(String searchText) {
    
-        for (int i = 0; i < products.length; i++) {
+        for (Product p : products) {
             
-            if (searchText.equals(products[i].getName())) {
+            if (searchText.equals(p.getName())) {
                  
-                System.out.println(products[i].getName() + " was found and its product id is " + i);
+                System.out.println(p.getName() + " was found and its product id is " + p.getID());
                 
-                return i;
+                return p.getID();
                 
-            }
+            }  
+            
         }
-        
+       
         System.out.println("That product was not found.");  
         
-        return -1;
-    
+        return -1; 
+           
     }
+    
+    
+    
+    public String getName() {
+        
+        return shopName;   
+        
+    }
+     
 }
 

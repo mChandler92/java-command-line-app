@@ -2,8 +2,12 @@ package com.ata;
 
 import java.io.InputStreamReader;
 import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Scanner;
 import javax.annotation.Nullable;
+
+
 
 /**
  * The ShopRunner class is the main entry point for the application.
@@ -20,27 +24,19 @@ public class ShopRunner {
      */
     public static void main(@Nullable String[] args) {
        
-        Product[] products = {new Product("Crew Neck", 20.00), 
-                              new Product("V-Neck", 20.00), 
-                              new Product("Polo", 25.50), 
-                              new Product("Boat Neck", 30.25), 
-                              new Product("Tank Top", 15.75)};
+        ArrayList<Product> products = new ArrayList<>(Arrays.asList(
+            new Product(1, "V-Neck", 20.00),
+            new Product(0, "Crew Neck", 20.00),
+            new Product(2, "Polo", 25.50),
+            new Product(3, "Boat Neck", 30.25),
+            new Product(4, "Tank Top", 15.75)));
         
-        Shop shop = new Shop(products);
+        Shop shop = new Shop("T-Shirt Mart", products);
         
         Menu menu = new Menu(new Scanner(new InputStreamReader(System.in, Charset.forName("UTF-8"))), shop);
-        //* object instantiation
-        //* unsure of correct argument to pass through
       
-        
-   
-
-        
-                                          
-                                         
-        
-
         menu.greet();
         menu.executeMenu();
     }
+    
 }
