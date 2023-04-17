@@ -48,19 +48,28 @@ public class Menu {
         printMenu();
         
         int menuOption = scanner.nextInt();
-        
-        if (menuOption == 1) {
-            shop.printProducts();
+          
+        while (menuOption > 0) {
             
-        } else if (menuOption == 3) {
-            System.out.println("Enter the item to search for:");
-            String itemToFind = getNextStringLineFromUser();
-            shop.findProduct(itemToFind);
+            if (menuOption == 1) {
             
-        } else if (menuOption == 0) {
-            exit();
+                shop.printProducts();
+            
+            } else if (menuOption == 3) {
+                
+                System.out.println("Enter the item to search for:");
+                String itemToFind = getNextStringLineFromUser();
+                shop.findProduct(itemToFind);
+            
+            } 
+            
+            printMenu();
+            
+            menuOption = scanner.nextInt();
+                   
         }
         
+        exit();
     }
 
     /**
