@@ -25,8 +25,8 @@ public class ShopRunner {
     public static void main(@Nullable String[] args) {
        
         ArrayList<Product> products = new ArrayList<>(Arrays.asList(
+            new Product(0, "Crew Neck", 12.00),
             new Product(1, "V-Neck", 20.00),
-            new Product(0, "Crew Neck", 20.00),
             new Product(2, "Polo", 25.50),
             new Product(3, "Boat Neck", 30.25),
             new Product(4, "Tank Top", 15.75)));

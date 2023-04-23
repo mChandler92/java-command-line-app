@@ -11,12 +11,8 @@ import java.util.Scanner;
  * with respect to its menu.
  */
 public class Menu {
-   
     private Shop shop;
-    
     private String[] menuOptions = {"Exit", "List Products", "Buy Product", "Find Product", "Show Cart", "Checkout"};
-    
-
     
     private Scanner scanner;
 
@@ -29,8 +25,7 @@ public class Menu {
      */
     public Menu(Scanner scanner, Shop shop) {
         this.scanner = scanner;
-        this.shop = shop;
-        
+        this.shop = shop;  
     }
 
               
@@ -44,30 +39,38 @@ public class Menu {
     
     
     public void executeMenu() {
-        
-        printMenu();
-        
-        int menuOption = scanner.nextInt();
-          
-        while (menuOption > 0) {
-            
-            if (menuOption == 1) {
-            
-                shop.printProducts();
-            
-            } else if (menuOption == 3) {
-                
-                System.out.println("Enter the item to search for:");
-                String itemToFind = getNextStringLineFromUser();
-                shop.findProduct(itemToFind);
-            
-            } 
+        int menuOption = 0;
+        do {
             
             printMenu();
-            
             menuOption = scanner.nextInt();
+        
+            if (menuOption == 1) {
+                shop.printProducts();
+                
+            } else if (menuOption == 2) {
+                System.out.println("Please enter the ID of the product you would like to purchase:");
+                int id = getNextIntFromUser();
+                shop.getProduct(id);
+                       
+            } else if (menuOption == 3) {
+                System.out.println("Enter the item to search for:");
+                //changed itemToFind to searchText for consistency
+                String searchText = getNextStringLineFromUser();
+                shop.findProduct(searchText);
+            
+            } else if (menuOption == 4) {
+                // call to cart method, nested within shop method bc encapsulation     
+                shop.showDetails();
+                
+            } else if (menuOption == 5) {
+                // call to cart method, nested within shop method
+                shop.checkout();
+            } 
+            
+           
                    
-        }
+        } while (menuOption > 0);
         
         exit();
     }
@@ -101,16 +104,12 @@ public class Menu {
             System.out.println(menuOptions[i]);
         }
     }
-
-                                
-                               
+                          
     /**
      * Prints an exit statement and closes the scanner object.
      */
     private void exit() {
-        
         System.out.println("Exiting now. Goodbye.");
-        
         scanner.close();
     }
 
