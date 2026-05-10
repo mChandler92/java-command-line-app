@@ -23,8 +23,8 @@ public class Shop {
          
     
     public void printProducts() {
-        System.out.println("--Products--");
-       
+        System.out.println("-------------------- Products --------------------");
+        System.out.println("");
             
         /* for (int i = 0; i < products.length; i++) {
             // NEED TO FIGURE OUT HOW TO PRINT WITH NEW GETTER METHODS!!!
@@ -36,6 +36,7 @@ public class Shop {
             
             System.out.println("ID " + p.getID() + ": " + p.getName() + " - $" + p.getPrice());    
         }
+        //System.out.println("---------------------------------------------------");
     }
     
     

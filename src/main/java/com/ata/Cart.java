@@ -55,12 +55,13 @@ public class Cart {
             // will require heavy string/int formatting!                   
             System.out.println("");  
         
-            String preTaxTotal = String.format("Pre-Tax Total: $%.2f", total);
+            String preTaxTotal = String.format("Subtotal: $%.2f", total);
             System.out.println(preTaxTotal);
             
-            //System.out.println("Post-Tax Total (10.00% Tax): ");
-            String postTaxTotal = String.format("Post-Tax Total (%.2f%% Tax): $%.2f", taxRate,
-                total.add(total.multiply(BigDecimal.valueOf(taxRate / 100))));
+            String showTax = String.format("Tax:       %.2f%%", taxRate);
+            System.out.println(showTax);
+
+            String postTaxTotal = String.format("Total:    $%.2f", total.add(total.multiply(BigDecimal.valueOf(taxRate / 100))));
             System.out.println(postTaxTotal);                         
                            
         } else { 

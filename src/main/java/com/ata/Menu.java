@@ -12,9 +12,14 @@ import java.util.Scanner;
  */
 public class Menu {
     private Shop shop;
-    private String[] menuOptions = {"Exit", "List Products", "Buy Product", "Find Product", "Show Cart", "Checkout"};
+    
+    //private String[] menuOptions = {"Exit", "List Products", "Buy Product", "Find Product", "Show Cart", "Checkout"};
     
     private Scanner scanner;
+    
+    //private int optionId;
+    
+    private MenuOption option;
 
     /**
      * Class constructor, which expects a Scanner object
@@ -28,21 +33,102 @@ public class Menu {
         this.shop = shop;  
     }
 
-              
-    
     /**
      * Prints the menu to standard output, using the class's menuOptions array.
      * It accepts user input using the encapsulated Scanner instance.
      * All output is printed to standard out.
      * All input is collected from standard in.
      */
-    
-    
     public void executeMenu() {
+        printMenu();
+        getNextOptionFromUser();
+    }
+          
+
+
+
+
+
+    
+
+    // ******** MISSING GET METHOD FOR OPTION/OPTIONID??? ************
+    
+    private MenuOption getNextOptionFromUser() {       
+        
+       int optionId = getNextIntFromUser(); 
+       System.out.println("");
+        
+       MenuOption option = MenuOption.fromOptionId(optionId);
+       
+       handleShopperMenuOptionSelection(option);
+        
+        return option;
+    }
+        
+   
+    
+    private void handleShopperMenuOptionSelection(MenuOption option) {
+        
+        System.out.println("");
+        System.out.println(option + " passed in to handle method");
+        System.out.println("");
+
+        this.option = option;
+
+        
+        
+        do {
+            
+            
+                   
+            switch(option) {    
+                
+                case EXIT: 
+                    //System.out.println("asdfadf");
+                    break;
+                case LIST_PRODUCTS: 
+                    shop.printProducts();
+                    break;
+                case BUY_PRODUCT: System.out.println("Please enter the ID of the product you would like to purchase:");
+                    int id = getNextIntFromUser();
+                    System.out.println("");
+                    shop.getProduct(id);
+                    break;
+                case FIND_PRODUCT:
+                    System.out.println("Enter the item to search for:");
+                    //changed itemToFind to searchText for consistency
+                    String searchText = getNextStringLineFromUser();
+                    System.out.println("");
+                    shop.findProduct(searchText); 
+                    break;
+                case SHOW_CART:
+                    shop.showDetails();
+                    break;
+                case CHECKOUT:
+                    shop.checkout();
+                    break;
+            }
+            
+            if (option != MenuOption.EXIT) {
+                printMenu();
+                option = getNextOptionFromUser();
+            }
+            
+        } while (option != MenuOption.EXIT);
+        
+        exit();
+    } 
+
+
+   
+    
+        /*
+        
+        
         int menuOption = 0;
         do {
             
-            printMenu();
+            printMenu();          
             menuOption = scanner.nextInt();
         
             if (menuOption == 1) {
@@ -75,17 +161,23 @@ public class Menu {
         exit();
     }
 
+    */
+    
+
     /**
      * Asks the user to enter their name.
      * After the user provides their name, it outputs a greeting to the user to standard out.
      */
     public void greet() {
     
+        System.out.println("");
+        System.out.println("PROGRAM START...");
         System.out.println("Hello. Please enter your name:");
                            
         String name = scanner.nextLine();
+        System.out.println("");
 
-        System.out.println("Welcome " + name + " to " + "T-Shirt Mart");
+        System.out.println("Welcome, " + name + " to " + shop.getName() + "!");
         
     }
     
@@ -95,15 +187,24 @@ public class Menu {
      */
     private void printMenu() {
         System.out.println();
-        System.out.println("--Main Menu--");
-        System.out.println("Select an option using one of the numbers shown");
+        System.out.println("==================== Main Menu ====================");
+        System.out.println("Select an option using one of the numbers shown:");
         System.out.println();
 
-        for (int i = 0; i < menuOptions.length; i++) {
+        /*for (int i = 0; i < menuOptions.length; i++) {
             System.out.print(i + ": ");
             System.out.println(menuOptions[i]);
+        }*/
+        
+        // cycle through enumerations instead of array of menu strings
+        for (MenuOption option : MenuOption.values()) {
+            System.out.println(option.getId() + ": " + option.getDisplayValue());
         }
-    }
+
+        System.out.println(); 
+        System.out.println("====================================================");
+        System.out.println("...");
+}
                           
     /**
      * Prints an exit statement and closes the scanner object.
